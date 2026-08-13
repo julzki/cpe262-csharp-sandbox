@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CPE262 C# Windows Forms Sandbox</title>
+<style>
+body{margin:0;font-family:Segoe UI,Arial;background:#fff8ea;color:#17202a}
+.page{max-width:1150px;margin:auto;padding:22px}
+header{display:flex;gap:18px;align-items:center;border-bottom:4px solid #a71919;padding:10px 4px 16px}
+.logo{width:70px;height:70px;border:5px solid #a71919;border-radius:50%;display:grid;place-items:center;text-align:center;font-weight:900;color:#a71919;background:white;font-size:12px}
+h1{margin:0;color:#a71919;font-size:36px}.sub{font-weight:700;font-size:18px}.tag{color:#a71919;font-style:italic}
+.intro{text-align:center;padding:18px}.intro h2{color:#a71919;margin:0}
+.grid{display:grid;grid-template-columns:1.2fr .8fr;gap:18px}
+.card{background:#11151a;border-radius:12px;overflow:hidden;box-shadow:0 8px 24px #0002}
+.bar{background:linear-gradient(90deg,#a71919,#c82020);color:white;padding:11px 15px;font-weight:700;display:flex;justify-content:space-between}
+textarea{width:100%;height:410px;box-sizing:border-box;background:#0d1117;color:#e7edf4;border:0;outline:0;padding:18px;font:15px/1.55 Consolas,monospace;resize:vertical}
+.controls{padding:12px;background:#101318;text-align:center}
+button{border:0;border-radius:6px;padding:8px 14px;font-weight:700;cursor:pointer}
+#run{background:#c82020;color:white}#reset,#clear{background:#252c35;color:white;border:1px solid #59616a}
+.preview{background:#e9edf2;padding:28px;min-height:410px;display:flex;align-items:center;justify-content:center}
+.win{width:100%;max-width:390px;background:white;border:1px solid #9aa1a8;box-shadow:0 8px 25px #0003}
+.titlebar{height:34px;background:#f1f3f5;border-bottom:1px solid #c8cdd2;display:flex;align-items:center;padding:0 10px;font-size:13px}
+.window-title{flex:1}.win-body{text-align:center;padding:40px 20px;min-height:150px}
+.msg{font-size:18px;margin-bottom:28px}.small{background:#f4f4f4;border:1px solid #777;border-radius:3px}
+.output{margin-top:18px}.output pre{margin:0;min-height:90px;padding:15px;background:#000;color:#52ff67;font:15px/1.5 Consolas,monospace;white-space:pre-wrap}
+.tip{margin-top:18px;padding:14px;background:#fff8df;border:1px solid #e4d38e;border-radius:8px}.tip b{color:#a71919}
+footer{text-align:center;color:#666;padding:18px}
+@media(max-width:850px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="page">
+<header><div class="logo">CIT-U<br>CPE262</div><div><h1>CPE262</h1><div class="sub">C# .NET — WINDOWS FORMS SANDBOX</div><div class="tag">Code. Design. Run.</div></div></header>
+<div class="intro"><h2>Welcome to CPE262!</h2><p>Experiment with your first C# Windows Forms application.</p></div>
+
+<div class="grid">
+<div class="card">
+<div class="bar"><span>💻 C# WINDOWS FORMS CODE</span><span>C# / .NET</span></div>
+<textarea id="code">using System;
+using System.Windows.Forms;
+
+namespace CPE262
+{
+    public class MainForm : Form
+    {
+        private Button btnWelcome;
+        private Label lblMessage;
+
+        public MainForm()
+        {
+            Text = "CPE262 - My First Windows Form";
+            Width = 450;
+            Height = 250;
+
+            lblMessage = new Label();
+            lblMessage.Text = "Click the button!";
+            lblMessage.AutoSize = true;
+
+            btnWelcome = new Button();
+            btnWelcome.Text = "Show Welcome";
+            btnWelcome.Click += BtnWelcome_Click;
+
+            Controls.Add(lblMessage);
+            Controls.Add(btnWelcome);
+        }
+
+        private void BtnWelcome_Click(object sender, EventArgs e)
+        {
+            lblMessage.Text = "Welcome to CPE262 course!";
+        }
+    }
+}</textarea>
+<div class="controls"><button id="run">▶ RUN</button> <button id="reset">↻ RESET</button></div>
+</div>
+
+<div class="card">
+<div class="bar">🪟 WINDOWS FORMS PREVIEW</div>
+<div class="preview">
+<div class="win">
+<div class="titlebar"><span class="window-title" id="title">CPE262 - My First Windows Form</span><span>— □ ×</span></div>
+<div class="win-body"><div class="msg" id="msg">Click the button!</div><button class="small" id="welcome">Show Welcome</button></div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="card output">
+<div class="bar"><span>🖥 PROGRAM OUTPUT</span><button id="clear">Clear Output</button></div>
+<pre id="out">Press RUN to start the Windows Forms simulation.</pre>
+</div>
+
+<div class="tip">⭐ <b>Try it:</b> Change <b>lblMessage.Text</b> in the code, click <b>RUN</b>, then click <b>Show Welcome</b> in the simulated Windows Form.</div>
+<footer>CIT University • CPE262 • Object-Oriented Programming 1 for CPE</footer>
+</div>
+
+<script>
+const code=document.getElementById("code"),starter=code.value,msg=document.getElementById("msg"),title=document.getElementById("title"),out=document.getElementById("out");
+function findText(pattern, fallback){const m=code.value.match(pattern);return m?m[1]:fallback;}
+document.getElementById("run").onclick=()=>{
+ const t=findText(/Text\s*=\s*"([^"]*)"/,"CPE262 - My First Windows Form");
+ const m=findText(/lblMessage\.Text\s*=\s*"([^"]*)"/,"Click the button!");
+ title.textContent=t; msg.textContent=m;
+ out.textContent="Windows Forms simulation started.\n\nForm: "+t+"\nInitial Label: "+m+"\n\nClick 'Show Welcome' to trigger the Button.Click event.";
+};
+document.getElementById("welcome").onclick=()=>{
+ msg.textContent="Welcome to CPE262 course!";
+ out.textContent+="\n\nButton.Click event:\nWelcome to CPE262 course!";
+};
+document.getElementById("clear").onclick=()=>out.textContent="";
+document.getElementById("reset").onclick=()=>{
+ code.value=starter;title.textContent="CPE262 - My First Windows Form";msg.textContent="Click the button!";out.textContent="Press RUN to start the Windows Forms simulation.";
+};
+</script>
+</body>
+</html>
